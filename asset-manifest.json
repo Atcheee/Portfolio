@@ -1,15 +1,21 @@
 {
   "files": {
-    "main.css": "/Portfolio/static/css/main.03e031d1.css",
-    "main.js": "/Portfolio/static/js/main.2db3208f.js",
-    "static/media/CV.pdf": "/Portfolio/static/media/CV.99b3e1f9d1a63dee7a27.pdf",
-    "static/media/zoomed-in.jpg": "/Portfolio/static/media/zoomed-in.38a1dd849c87ebe9eb5d.jpg",
+    "main.css": "/Portfolio/static/css/main.54b304dd.css",
+    "main.js": "/Portfolio/static/js/main.020cbd82.js",
+    "static/media/spotscale.webp": "/Portfolio/static/media/spotscale.3211d3a9d61fc82c4520.webp",
+    "static/media/tullholmen.webp": "/Portfolio/static/media/tullholmen.47e8f83d3bace9686d5c.webp",
+    "static/media/CV.pdf": "/Portfolio/static/media/CV.f8425c7a50be7627d4e8.pdf",
+    "static/media/minskola.webp": "/Portfolio/static/media/minskola.241b743085be29b6e0d2.webp",
+    "static/media/magita.webp": "/Portfolio/static/media/magita.8c7f88e3720d2fe2676b.webp",
+    "static/media/spotify.webp": "/Portfolio/static/media/spotify.b881b5a990f88896fb72.webp",
+    "static/media/steelwrist.webp": "/Portfolio/static/media/steelwrist.df77467785818dc822ec.webp",
+    "static/media/erik.webp": "/Portfolio/static/media/erik.b92bf10b22b2a19978b7.webp",
     "index.html": "/Portfolio/index.html",
-    "main.03e031d1.css.map": "/Portfolio/static/css/main.03e031d1.css.map",
-    "main.2db3208f.js.map": "/Portfolio/static/js/main.2db3208f.js.map"
+    "main.54b304dd.css.map": "/Portfolio/static/css/main.54b304dd.css.map",
+    "main.020cbd82.js.map": "/Portfolio/static/js/main.020cbd82.js.map"
   },
   "entrypoints": [
-    "static/css/main.03e031d1.css",
-    "static/js/main.2db3208f.js"
+    "static/css/main.54b304dd.css",
+    "static/js/main.020cbd82.js"
   ]
 }
