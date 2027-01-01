@@ -1,11 +1,11 @@
 {
   "files": {
     "main.css": "/Portfolio/static/css/main.a996ebd2.css",
-    "main.js": "/Portfolio/static/js/main.a282fd48.js",
+    "main.js": "/Portfolio/static/js/main.d50fdd9d.js",
     "static/media/spotscale.webp": "/Portfolio/static/media/spotscale.3211d3a9d61fc82c4520.webp",
     "static/media/tullholmen.webp": "/Portfolio/static/media/tullholmen.47e8f83d3bace9686d5c.webp",
-    "static/media/cv-swedish.pdf": "/Portfolio/static/media/cv-swedish.13ec76566daffcadb312.pdf",
-    "static/media/cv-english.pdf": "/Portfolio/static/media/cv-english.f943f468ab79e44dba19.pdf",
+    "static/media/cv-swedish.pdf": "/Portfolio/static/media/cv-swedish.ffe1fa9608b27a7cc2ff.pdf",
+    "static/media/cv-english.pdf": "/Portfolio/static/media/cv-english.fc76f82a742d717d78cb.pdf",
     "static/media/minskola.webp": "/Portfolio/static/media/minskola.241b743085be29b6e0d2.webp",
     "static/media/magita.webp": "/Portfolio/static/media/magita.8c7f88e3720d2fe2676b.webp",
     "static/media/spotify.webp": "/Portfolio/static/media/spotify.b881b5a990f88896fb72.webp",
@@ -13,10 +13,10 @@
     "static/media/erik.webp": "/Portfolio/static/media/erik.b92bf10b22b2a19978b7.webp",
     "index.html": "/Portfolio/index.html",
     "main.a996ebd2.css.map": "/Portfolio/static/css/main.a996ebd2.css.map",
-    "main.a282fd48.js.map": "/Portfolio/static/js/main.a282fd48.js.map"
+    "main.d50fdd9d.js.map": "/Portfolio/static/js/main.d50fdd9d.js.map"
   },
   "entrypoints": [
     "static/css/main.a996ebd2.css",
-    "static/js/main.a282fd48.js"
+    "static/js/main.d50fdd9d.js"
   ]
 }
