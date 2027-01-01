@@ -37,6 +37,7 @@ p{text-wrap:pretty}
 .cv:has([aria-expanded=true]){z-index:12}
 .cv-menu{position:absolute;top:calc(100% + 12px);left:50%;translate:-50% 0;display:flex;gap:4px;padding:7px;border-radius:1.2rem;background:#101024;box-shadow:0 14px 34px #0b0b22b3;animation:unfold .4s var(--ease);transform-origin:50% 0}
 .cv-menu[hidden]{display:none}
+.cv-menu::before{content:"";position:absolute;inset:-14px 0 100%} /* bridges the gap to the button */
 .cv .cv-menu a{display:flex;align-items:center;min-height:44px;padding:0 1.2rem;border-radius:.8rem;color:var(--white);font-size:1rem;font-weight:500;text-decoration:none;transition:background-color .2s,color .2s}
 .cv .cv-menu a:hover,.cv .cv-menu a:focus-visible{background:var(--sky);color:var(--navy)}
 @keyframes unfold{from{rotate:-5deg;scale:.85;opacity:0}}

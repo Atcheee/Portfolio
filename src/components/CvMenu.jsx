@@ -6,6 +6,22 @@ const CvMenu = () => {
   const root = useRef(null);
   const button = useRef(null);
   const id = useId();
+  const hovering = useRef(false);
+  const closing = useRef(0);
+
+  // A mouse opens the menu by hovering. Touch and keyboard open it by pressing the button.
+  const enter = (event) => {
+    if (event.pointerType !== "mouse") return;
+    clearTimeout(closing.current);
+    hovering.current = true;
+    setOpen(true);
+  };
+  const leave = (event) => {
+    if (event.pointerType !== "mouse") return;
+    hovering.current = false;
+    closing.current = setTimeout(() => setOpen(false), 180);
+  };
+  useEffect(() => () => clearTimeout(closing.current), []);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -28,14 +44,14 @@ const CvMenu = () => {
   }, [open]);
 
   return (
-    <span className="cv" ref={root}>
+    <span className="cv" ref={root} onPointerEnter={enter} onPointerLeave={leave}>
       <button
         type="button"
         className="btn"
         ref={button}
         aria-expanded={open}
         aria-controls={id}
-        onClick={() => setOpen(!open)}
+        onClick={() => setOpen(hovering.current || !open)}
       >
         Download CV
       </button>
