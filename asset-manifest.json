@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/Portfolio/static/css/main.17c8e097.css",
-    "main.js": "/Portfolio/static/js/main.f2d8b87e.js",
+    "main.css": "/Portfolio/static/css/main.a996ebd2.css",
+    "main.js": "/Portfolio/static/js/main.a282fd48.js",
     "static/media/spotscale.webp": "/Portfolio/static/media/spotscale.3211d3a9d61fc82c4520.webp",
     "static/media/tullholmen.webp": "/Portfolio/static/media/tullholmen.47e8f83d3bace9686d5c.webp",
     "static/media/cv-swedish.pdf": "/Portfolio/static/media/cv-swedish.13ec76566daffcadb312.pdf",
@@ -12,11 +12,11 @@
     "static/media/steelwrist.webp": "/Portfolio/static/media/steelwrist.df77467785818dc822ec.webp",
     "static/media/erik.webp": "/Portfolio/static/media/erik.b92bf10b22b2a19978b7.webp",
     "index.html": "/Portfolio/index.html",
-    "main.17c8e097.css.map": "/Portfolio/static/css/main.17c8e097.css.map",
-    "main.f2d8b87e.js.map": "/Portfolio/static/js/main.f2d8b87e.js.map"
+    "main.a996ebd2.css.map": "/Portfolio/static/css/main.a996ebd2.css.map",
+    "main.a282fd48.js.map": "/Portfolio/static/js/main.a282fd48.js.map"
   },
   "entrypoints": [
-    "static/css/main.17c8e097.css",
-    "static/js/main.f2d8b87e.js"
+    "static/css/main.a996ebd2.css",
+    "static/js/main.a282fd48.js"
   ]
 }
