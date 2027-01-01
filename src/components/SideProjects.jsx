@@ -5,8 +5,8 @@ const SideProjects = () => (
   <section className="wrap">
     <h2>Side projects</h2>
     <div className="side">
-      {sideProjects.map(({ name, repo, text }) => (
-        <a href={`${github}/${repo}`} key={repo}>
+      {sideProjects.map(({ name, repo, url, text }) => (
+        <a href={url ?? `${github}/${repo}`} key={name}>
           <strong>{name}</strong>
           {text}
         </a>

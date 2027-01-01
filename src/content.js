@@ -85,6 +85,8 @@ export const skills = [
 ];
 
 export const sideProjects = [
+  { name: "Open family archive", url: "https://atcheee.github.io/open-family-archive/#case-study", text: "A family tree that shows how sure each link is, and why. Read the case study." },
+  { name: "Family archive MCP server", repo: "open-family-archive/tree/main/mcp", text: "Lets AI assistants read a family tree together with its evidence. Living people are hidden by default, and no change is saved without the user's approval." },
   { name: "playback-plus", repo: "playback-plus", text: "Browser extension with skipping, speed and shortcuts for YouTube, Crunchyroll, HBO Max and Disney+." },
   { name: "Fragdex", repo: "scenthub", text: "Fragrance catalogue with comparisons, clones and 22 scent games." },
   { name: "DinSL", repo: "DinSL", text: "Real-time departures for Stockholm public transport." },
