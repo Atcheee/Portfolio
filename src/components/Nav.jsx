@@ -25,7 +25,10 @@ const Nav = () => {
       const passed = sections.filter(
         ([id]) => document.querySelector(`#${id} h2`).getBoundingClientRect().top < line
       );
-      setActive(passed.length ? passed[passed.length - 1][0] : null);
+      // Contact is short, so its heading may never pass the line on a tall screen.
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atEnd) setActive("contact");
+      else setActive(passed.length ? passed[passed.length - 1][0] : null);
     };
     track();
     window.addEventListener("scroll", track, { passive: true });

@@ -5,18 +5,25 @@ import steelwrist from "./assets/steelwrist.webp";
 import magita from "./assets/magita.webp";
 import minskola from "./assets/minskola.webp";
 import erik from "./assets/erik.webp";
+import cvEnglish from "./assets/cv-english.pdf";
+import cvSwedish from "./assets/cv-swedish.pdf";
 
 export const email = "erik.hammarqvist@outlook.com";
 export const linkedin = "https://www.linkedin.com/in/erik-hammarqvist";
 export const github = "https://github.com/Atcheee";
 
-// Position, width, tilt, stacking order and deal-in delay for the hero pile.
+export const cvs = [
+  { language: "English", label: "CV in English", lang: "en", href: cvEnglish, name: "Erik_Hammarqvist_CV_English.pdf" },
+  { language: "Svenska", label: "CV på svenska", lang: "sv", href: cvSwedish, name: "Erik_Hammarqvist_CV.pdf" },
+];
+
+// Position, width, tilt, layer and deal-in delay for the hero pile.
 export const prints = [
-  { href: "#arnold", label: "Arnold", img: tullholmen, x: "1%", y: "12%", w: "27%", r: "-9deg", z: 1, d: ".1s" },
-  { href: "#spotify", label: "Life at Spotify", img: spotify, x: "20%", y: "2%", w: "29%", r: "5deg", z: 2, d: ".2s" },
+  { href: "#arnold", label: "Arnold", img: tullholmen, x: "0%", y: "12%", w: "25%", r: "-9deg", z: 1, d: ".1s" },
+  { href: "#spotify", label: "Life at Spotify", img: spotify, x: "19.5%", y: "3%", w: "27%", r: "5deg", z: 2, d: ".2s" },
   { href: "#about", label: "About Erik", img: erik, me: true, x: "40.5%", y: "0%", w: "21%", r: "-5deg", z: 5, d: ".45s" },
-  { href: "#clients", label: "More client work", img: spotscale, x: "55%", y: "5%", w: "28%", r: "-4deg", z: 3, d: ".3s" },
-  { href: "#steelwrist", label: "Steelwrist", img: steelwrist, x: "73%", y: "14%", w: "26%", r: "10deg", z: 4, d: ".4s" },
+  { href: "#clients", label: "More client work", img: spotscale, x: "56%", y: "5%", w: "26%", r: "-4deg", z: 4, d: ".3s" },
+  { href: "#steelwrist", label: "Steelwrist", img: steelwrist, x: "76.5%", y: "14%", w: "23.5%", r: "10deg", z: 3, d: ".4s" },
 ];
 
 export const projects = [

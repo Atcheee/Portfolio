@@ -6,6 +6,7 @@
   --navy:#1f1f38; --indigo:#2c2c6c; --sky:#4db5ff; --white:#fff; --soft:#c3c6e6;
   --gut:max(5vw,18px,env(safe-area-inset-left,0px));
   --ease:cubic-bezier(.2,.9,.25,1.15);
+  --glide:.8s cubic-bezier(.45,.05,.2,1);
 }
 *{box-sizing:border-box;min-width:0;margin:0}
 body{background:var(--navy) url(./assets/bg-texture.png);color:var(--white);font:400 17px/1.65 Poppins,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
@@ -17,20 +18,87 @@ h1,h2,h3{font-weight:600;letter-spacing:-.045em;line-height:1.02;text-wrap:balan
 h2{font-size:clamp(2.6rem,6.4vw,5.6rem)}
 h3{font-size:clamp(1.8rem,3.1vw,2.8rem)}
 p{text-wrap:pretty}
-.wrap{max-width:1400px;margin-inline:auto;padding-inline:var(--gut)}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 1.5rem;border-radius:.8rem;border:2px solid var(--sky);color:var(--sky);font-weight:500;text-decoration:none;background:none;font-family:inherit;font-size:1rem;cursor:pointer}
-.btn.fill{background:var(--sky);color:var(--navy)}
-.btn:hover{background:var(--white);border-color:var(--white);color:var(--navy)}
+.wrap{max-width:calc(1260px + 2*var(--gut));margin-inline:auto;padding-inline:var(--gut)}
+/* A button is a face (::after) on top of a plate (::before). On hover the plate swings out into a tilt. */
+.btn{--face:var(--navy);--edge:var(--sky);position:relative;isolation:isolate;display:inline-flex;align-items:center;min-height:52px;padding:0 1.6rem;border:0;color:var(--sky);font-weight:500;text-decoration:none;background:none;font-family:inherit;font-size:1rem;cursor:pointer;transition:color .3s}
+.btn::before,.btn::after{content:"";position:absolute;inset:0;border-radius:.8rem}
+.btn::before{z-index:-2;inset:1px;background:var(--edge);transition:rotate .5s var(--ease)}
+.btn::after{z-index:-1;background:var(--face);border:2px solid var(--edge);transition:background-color .3s}
+.fill{--face:var(--sky);color:var(--navy)}
+.btn:focus-visible::before,.btn[aria-expanded=true]::before{rotate:-5deg}
+.btn:active::before{rotate:-2deg}
+@media(hover:hover){
+  .btn:hover,.contact .btn:hover{--face:var(--indigo);color:var(--white)}
+  .btn:hover:not(:active)::before{rotate:-5deg}
+}
+
+/* Language choice for the CV. Swings in from the same tilt as the button plate. */
+.cv{position:relative;display:inline-flex}
+.cv:has([aria-expanded=true]){z-index:12}
+.cv-menu{position:absolute;top:calc(100% + 12px);left:50%;translate:-50% 0;display:flex;gap:4px;padding:7px;border-radius:1.2rem;background:#101024;box-shadow:0 14px 34px #0b0b22b3;animation:unfold .4s var(--ease);transform-origin:50% 0}
+.cv-menu[hidden]{display:none}
+.cv .cv-menu a{display:flex;align-items:center;min-height:44px;padding:0 1.2rem;border-radius:.8rem;color:var(--white);font-size:1rem;font-weight:500;text-decoration:none;transition:background-color .2s,color .2s}
+.cv .cv-menu a:hover,.cv .cv-menu a:focus-visible{background:var(--sky);color:var(--navy)}
+@keyframes unfold{from{rotate:-5deg;scale:.85;opacity:0}}
 
 /* Hero */
 .hero{padding-top:clamp(40px,6vw,84px);text-align:center;overflow-x:clip}
-.hero h1{font-size:clamp(3.5rem,10.4vw,10.6rem);letter-spacing:-.065em;line-height:.92}
+.hero .wrap{max-width:none} /* keeps the name on one line on wide screens */
+.hero h1{font-size:clamp(min(3.5rem,(100vw - 2*var(--gut))/6.5),10.4vw,10.6rem);letter-spacing:-.065em;line-height:.92}
 .hero .lead{max-width:36em;margin:clamp(18px,2vw,28px) auto 0;color:var(--soft);font-size:clamp(1.05rem,1.35vw,1.25rem)}
 .cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:28px}
-.pile{position:relative;height:clamp(300px,33vw,500px);max-width:1500px;margin:clamp(28px,3.4vw,52px) auto 0}
-.print{position:absolute;left:var(--x);top:var(--y);width:var(--w);rotate:var(--r);z-index:var(--z);transition:rotate .45s var(--ease),translate .45s var(--ease);animation:deal .9s var(--ease) backwards;animation-delay:var(--d)}
-.print img{border-radius:clamp(.8rem,1.5vw,1.5rem);aspect-ratio:16/10;object-fit:cover;object-position:top;box-shadow:0 18px 40px #0b0b2299}
-.print:hover,.print:focus-visible{rotate:0deg;translate:0 -14px;z-index:9}
+/* Hovering a card parts the pile, lets the card squeeze up through the gap, then closes the pile behind it.
+   Every card (1 to 5) has a leading and a trailing value, both 0 to 1. The trailing one (--on) is where things
+   come to rest. The distance between the two (--swing) is largest mid-way, and that is what opens the gap.
+   The card changes layer at that moment (--gap), when nothing overlaps it, so it never pops in front.
+   Each card pushes the ones on both sides of it, and the pushes add up, so this also holds when the pointer
+   goes straight from one card to another. */
+@property --lead1{syntax:"<number>";inherits:true;initial-value:0}
+@property --on1{syntax:"<number>";inherits:true;initial-value:0}
+@property --lead2{syntax:"<number>";inherits:true;initial-value:0}
+@property --on2{syntax:"<number>";inherits:true;initial-value:0}
+@property --lead3{syntax:"<number>";inherits:true;initial-value:0}
+@property --on3{syntax:"<number>";inherits:true;initial-value:0}
+@property --lead4{syntax:"<number>";inherits:true;initial-value:0}
+@property --on4{syntax:"<number>";inherits:true;initial-value:0}
+@property --lead5{syntax:"<number>";inherits:true;initial-value:0}
+@property --on5{syntax:"<number>";inherits:true;initial-value:0}
+.pile{position:relative;height:clamp(300px,33vw,500px);max-width:1500px;margin:clamp(28px,3.4vw,52px) auto 0;
+  --lead:.5s cubic-bezier(.35,0,.25,1);--trail:.8s cubic-bezier(.4,0,.2,1) .2s;--gap:.33s;
+  transition:--lead1 var(--lead),--on1 var(--trail),
+    --lead2 var(--lead),--on2 var(--trail),
+    --lead3 var(--lead),--on3 var(--trail),
+    --lead4 var(--lead),--on4 var(--trail),
+    --lead5 var(--lead),--on5 var(--trail);
+  --swing1:max(var(--lead1) - var(--on1),var(--on1) - var(--lead1));
+  --swing2:max(var(--lead2) - var(--on2),var(--on2) - var(--lead2));
+  --swing3:max(var(--lead3) - var(--on3),var(--on3) - var(--lead3));
+  --swing4:max(var(--lead4) - var(--on4),var(--on4) - var(--lead4));
+  --swing5:max(var(--lead5) - var(--on5),var(--on5) - var(--lead5));}
+.print{position:absolute;left:var(--x);top:var(--y);width:var(--w);rotate:var(--r);z-index:var(--z);transition:z-index 0s var(--gap);animation:deal .9s var(--ease) backwards;animation-delay:var(--d)}
+.print:nth-child(1){--on:var(--on1);--swing:var(--swing1);--rest:calc(0 - var(--on2) - var(--on3) - var(--on4) - var(--on5));--part:calc(0 - var(--swing2) - var(--swing3) - var(--swing4) - var(--swing5))}
+.print:nth-child(2){--on:var(--on2);--swing:var(--swing2);--rest:calc(0 + var(--on1) - var(--on3) - var(--on4) - var(--on5));--part:calc(0 + var(--swing1) - var(--swing3) - var(--swing4) - var(--swing5))}
+.print:nth-child(3){--on:var(--on3);--swing:var(--swing3);--rest:calc(0 + var(--on1) + var(--on2) - var(--on4) - var(--on5));--part:calc(0 + var(--swing1) + var(--swing2) - var(--swing4) - var(--swing5))}
+.print:nth-child(4){--on:var(--on4);--swing:var(--swing4);--rest:calc(0 + var(--on1) + var(--on2) + var(--on3) - var(--on5));--part:calc(0 + var(--swing1) + var(--swing2) + var(--swing3) - var(--swing5))}
+.print:nth-child(5){--on:var(--on5);--swing:var(--swing5);--rest:calc(0 + var(--on1) + var(--on2) + var(--on3) + var(--on4));--part:calc(0 + var(--swing1) + var(--swing2) + var(--swing3) + var(--swing4))}
+.print img{border-radius:clamp(.8rem,1.5vw,1.5rem);aspect-ratio:16/10;object-fit:cover;object-position:top;box-shadow:0 18px 40px #0b0b2299;
+  rotate:calc(var(--r)*var(--on)*-1);
+  scale:calc(1 + var(--on)*.04 - var(--swing)*.1);
+  translate:calc(var(--rest)*min(1.4vw,21px) + var(--part)*min(7vw,105px)) calc(var(--on)*-14px)}
+.print:focus-visible{z-index:9}
+.pile:has(.print:nth-child(1):focus-visible){--on1:1;--lead1:1}
+.pile:has(.print:nth-child(2):focus-visible){--on2:1;--lead2:1}
+.pile:has(.print:nth-child(3):focus-visible){--on3:1;--lead3:1}
+.pile:has(.print:nth-child(4):focus-visible){--on4:1;--lead4:1}
+.pile:has(.print:nth-child(5):focus-visible){--on5:1;--lead5:1}
+@media(hover:hover){
+  .print:hover{z-index:9}
+  .pile:has(.print:nth-child(1):hover){--on1:1;--lead1:1}
+  .pile:has(.print:nth-child(2):hover){--on2:1;--lead2:1}
+  .pile:has(.print:nth-child(3):hover){--on3:1;--lead3:1}
+  .pile:has(.print:nth-child(4):hover){--on4:1;--lead4:1}
+  .pile:has(.print:nth-child(5):hover){--on5:1;--lead5:1}
+}
 .print.me img{aspect-ratio:5/6;object-position:72% 50%;border:clamp(6px,.7vw,10px) solid var(--sky)}
 @keyframes deal{from{left:calc(50% - var(--w)/2);rotate:0deg;translate:0 60px;opacity:0}}
 
@@ -40,8 +108,9 @@ section{padding-top:clamp(84px,11vw,170px)}
 .project:nth-of-type(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 .project:nth-of-type(even) .shot{order:2}
 .shot{position:relative;display:block;border-radius:2rem;background:linear-gradient(45deg,var(--indigo),var(--sky) 55%,var(--indigo));aspect-ratio:16/10.4}
-.shot img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:top;border-radius:2rem;rotate:var(--t);transition:rotate .5s var(--ease);box-shadow:0 18px 40px #0b0b2280}
-.shot:hover img,.shot:focus-visible img{rotate:0deg}
+.shot img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:top;border-radius:2rem;rotate:var(--t);transition:rotate var(--glide);box-shadow:0 18px 40px #0b0b2280}
+.shot:focus-visible img{rotate:0deg}
+@media(hover:hover){.shot:hover img{rotate:0deg}}
 .trio{background:none;aspect-ratio:16/12}
 .trio img{inset:auto;width:66%;height:auto;aspect-ratio:16/10;border-radius:1.4rem}
 .trio img:nth-child(1){left:0;top:0;--t:-7deg}
@@ -74,21 +143,21 @@ section{padding-top:clamp(84px,11vw,170px)}
 .side a:hover strong{color:var(--sky)}
 
 /* Contact */
-.contact{background:var(--sky);color:var(--navy);border-radius:2rem;padding:clamp(26px,5vw,76px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px)}
-.contact a{color:var(--navy);font-weight:600;overflow-wrap:anywhere}
-.contact .links{display:grid;gap:12px;margin-top:28px;font-size:1.1rem;justify-items:start}
-form{display:grid;gap:16px}
-label{font-weight:500;display:grid;gap:6px}
-input,textarea{font:inherit;color:var(--navy);background:var(--white);border:2px solid transparent;border-radius:.8rem;padding:13px 16px;width:100%;resize:vertical}
+#contact{isolation:isolate}
+.contact{container-type:inline-size;position:relative;background:var(--sky);color:var(--navy);border-radius:2rem;padding:clamp(30px,5.4vw,80px) clamp(26px,5vw,76px)}
+.contact::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:2rem;background:var(--indigo);rotate:-2.5deg}
+.contact a{color:var(--navy);font-weight:600}
+.contact a:hover{text-decoration-thickness:3px}
+.contact .mail{display:block;width:fit-content;margin-top:clamp(26px,4vw,56px);font-size:min(6.2cqi,4.8rem);letter-spacing:-.045em;line-height:1.15;text-decoration-thickness:.05em;text-underline-offset:.14em}
+.contact .mail:hover{text-decoration-thickness:.09em}
+.contact .actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px clamp(20px,2.6vw,38px);margin-top:clamp(28px,4vw,56px);font-size:1.1rem}
+.contact .actions a{padding-block:12px}
 .contact :focus-visible{outline-color:var(--navy)}
-.contact .btn{background:var(--navy);border-color:var(--navy);color:var(--white);justify-self:start}
-.contact .btn:disabled{opacity:.6;cursor:default}
-.contact .btn:hover:enabled{background:var(--white);border-color:var(--white);color:var(--navy)}
-.note{font-weight:500}
+.contact .btn{--face:var(--navy);--edge:var(--navy);color:var(--white);min-width:13.5rem;justify-content:center}
 
 /* Floating pill nav, kept from the current site, now with words and scroll tracking */
 .pill{position:fixed;z-index:20;left:50%;translate:-50% 0;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;background:#101024;border-radius:3rem;padding:7px;box-shadow:0 10px 30px #0b0b2299}
-.pill{animation:rise .7s .7s var(--ease) backwards;transition:translate .35s ease}
+.pill{animation:rise .7s .7s var(--ease) backwards}
 .marker{position:absolute;left:0;top:7px;bottom:7px;border-radius:3rem;background:var(--sky);opacity:0;scale:.7;transition:opacity .2s,scale .3s var(--ease),translate .5s var(--ease),width .5s var(--ease)}
 .marker.on{opacity:1;scale:1}
 .pill a{position:relative;transition:color .25s,scale .2s var(--ease);-webkit-tap-highlight-color:transparent;color:var(--soft);text-decoration:none;font-weight:500;font-size:.98rem;padding:10px clamp(13px,2vw,22px);border-radius:3rem}
@@ -110,7 +179,7 @@ section.arrive h2,.more.arrive{animation:straighten .8s var(--ease);transform-or
   .more dl{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:780px){
-  .project,.project:nth-of-type(even),.about,.contact{grid-template-columns:minmax(0,1fr)}
+  .project,.project:nth-of-type(even),.about{grid-template-columns:minmax(0,1fr)}
   .project{gap:44px}
   .project:nth-of-type(even) .shot{order:0}
   .shot{margin-inline:10px}
@@ -122,11 +191,11 @@ section.arrive h2,.more.arrive{animation:straighten .8s var(--ease);transform-or
   .print:nth-child(4){--x:-10vw!important;--y:46vw!important}
   .print:nth-child(5){--x:54vw!important;--y:48vw!important}
   .contact{margin-inline:-6px}
-  /* Keep the menu off the form and keyboard while someone is writing */
-  #root:has(form:focus-within) .pill{translate:-50% 130px}
 }
 @media(max-width:560px){
   .panels,.more dl,.side{grid-template-columns:minmax(0,1fr)}
+  .contact .actions{display:grid;grid-template-columns:auto auto;justify-content:start;gap:2px 32px;font-size:1rem}
+  .contact .btn{grid-column:1/-1;width:calc(100cqi);margin-bottom:8px}
   .panel ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px;font-size:1rem}
 }
 @media(prefers-reduced-motion:reduce){

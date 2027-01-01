@@ -1,23 +1,25 @@
-import React, { useState } from "react";
-import emailjs from "emailjs-com";
-import { email, github, linkedin } from "../content";
+import React, { useEffect, useState } from "react";
+import { cvs, email, github, linkedin } from "../content";
 
-const messages = {
-  sent: "Message sent. I'll reply to the email address you gave.",
-  failed: `The message didn't send. Email me at ${email} instead.`,
+const labels = {
+  idle: "Copy email address",
+  copied: "Copied",
+  failed: "Couldn't copy, select it above",
 };
 
 const Contact = () => {
   const [status, setStatus] = useState("idle");
 
-  const sendEmail = async (event) => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    setStatus("sending");
+  useEffect(() => {
+    if (status === "idle") return undefined;
+    const timer = setTimeout(() => setStatus("idle"), 2500);
+    return () => clearTimeout(timer);
+  }, [status]);
+
+  const copy = async () => {
     try {
-      await emailjs.sendForm("service_pivshjh", "template_23fqird", form, "vy8sDrDcbVyn7ky2-");
-      form.reset();
-      setStatus("sent");
+      await navigator.clipboard.writeText(email);
+      setStatus("copied");
     } catch {
       setStatus("failed");
     }
@@ -26,35 +28,22 @@ const Contact = () => {
   return (
     <section id="contact" className="wrap">
       <div className="contact">
-        <div>
-          <h2>Let's talk</h2>
-          <div className="links">
-            <a href={`mailto:${email}`}>{email}</a>
-            <a href={linkedin}>LinkedIn</a>
-            <a href={github}>GitHub</a>
-          </div>
-        </div>
-        <form onSubmit={sendEmail}>
-          <input type="hidden" name="subject" value="Message from your portfolio" />
-          <label htmlFor="name">
-            Your name
-            <input id="name" name="name" autoComplete="name" required />
-          </label>
-          <label htmlFor="email">
-            Your email
-            <input id="email" name="email" type="email" autoComplete="email" required />
-          </label>
-          <label htmlFor="message">
-            Message
-            <textarea id="message" name="message" rows="5" required />
-          </label>
-          <button className="btn" disabled={status === "sending"}>
-            {status === "sending" ? "Sending" : "Send message"}
+        <h2>Let's talk</h2>
+        <a className="mail" href={`mailto:${email}`}>
+          {email}
+        </a>
+        <div className="actions">
+          <button className="btn" type="button" onClick={copy} aria-live="polite">
+            {labels[status]}
           </button>
-          <p className="note" role="status">
-            {messages[status]}
-          </p>
-        </form>
+          <a href={linkedin}>LinkedIn</a>
+          <a href={github}>GitHub</a>
+          {cvs.map(({ label, lang, href, name }) => (
+            <a key={lang} lang={lang} href={href} download={name}>
+              {label}
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );

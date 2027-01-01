@@ -1,6 +1,6 @@
 import React from "react";
-import CV from "../assets/CV.pdf";
 import { prints } from "../content";
+import CvMenu from "./CvMenu";
 
 const Header = () => (
   <header className="hero">
@@ -12,9 +12,7 @@ const Header = () => (
         Addcode's new client sites run on.
       </p>
       <div className="cta">
-        <a className="btn" href={CV} download="Erik_Hammarqvist_CV.pdf">
-          Download CV
-        </a>
+        <CvMenu />
         <a className="btn fill" href="#contact">
           Let's talk
         </a>
